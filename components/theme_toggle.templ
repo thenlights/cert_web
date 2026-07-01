@@ -1,0 +1,32 @@
+package components
+
+templ ThemeToggle() {
+	<div class="navbar-item">
+		<div class="buttons theme-toggle">
+			<button
+				class="button is-small is-light"
+				type="button"
+				data-on:click="$theme = 'light'; localStorage.setItem('certweb-theme', 'light'); document.documentElement.setAttribute('data-theme', 'light')"
+				title="Light theme"
+			>
+				<span class="icon is-small"><i class="fas fa-sun"></i></span>
+			</button>
+			<button
+				class="button is-small is-light"
+				type="button"
+				data-on:click="$theme = 'dark'; localStorage.setItem('certweb-theme', 'dark'); document.documentElement.setAttribute('data-theme', 'dark')"
+				title="Dark theme"
+			>
+				<span class="icon is-small"><i class="fas fa-moon"></i></span>
+			</button>
+			<button
+				class="button is-small is-light"
+				type="button"
+				data-on:click="$theme = 'system'; localStorage.removeItem('certweb-theme'); document.documentElement.removeAttribute('data-theme')"
+				title="System theme"
+			>
+				<span class="icon is-small"><i class="fas fa-desktop"></i></span>
+			</button>
+		</div>
+	</div>
+}

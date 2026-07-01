@@ -1,0 +1,88 @@
+package components
+
+import (
+	"fmt"
+	"strings"
+
+	"github.com/thenlights/cert_web/internal/humapi"
+)
+
+templ CertCard(id string, info humapi.CertificateInfo) {
+	<div id={ id } class="card cert-card mb-4">
+		<header class="card-header">
+			<p class="card-header-title">
+				<span class="icon-text">
+					<span class="icon has-text-info"><i class="fas fa-lock"></i></span>
+					<span>{ info.Domain }</span>
+				</span>
+			</p>
+			if info.ExpiresIn <= 14 {
+				<span class="card-header-icon">
+					<span class="tag is-warning">Expires in { fmt.Sprintf("%d", info.ExpiresIn) } days</span>
+				</span>
+			} else {
+				<span class="card-header-icon">
+					<span class="tag is-success">Valid</span>
+				</span>
+			}
+		</header>
+		<div class="card-content">
+			<div class="content">
+				<div class="columns is-multiline">
+					<div class="column is-half">
+						<p class="heading">Expiration</p>
+						<p>{ info.Expiration }</p>
+					</div>
+					<div class="column is-half">
+						<p class="heading">Days remaining</p>
+						<p>{ fmt.Sprintf("%d", info.ExpiresIn) }</p>
+					</div>
+					<div class="column is-half">
+						<p class="heading">Common Name</p>
+						<p>{ info.CommonName }</p>
+					</div>
+					<div class="column is-half">
+						<p class="heading">Issuer</p>
+						<p>{ info.Issuer }</p>
+					</div>
+					<div class="column is-half">
+						<p class="heading">Organization</p>
+						<p>{ info.SubjectOrg }</p>
+					</div>
+					<div class="column is-half">
+						<p class="heading">IP</p>
+						<p><code>{ info.IP }</code></p>
+					</div>
+					<div class="column is-full">
+						<p class="heading">SAN</p>
+						<p class="tags">
+							for _, san := range info.Sans {
+								<span class="tag is-info is-light">{ san }</span>
+							}
+						</p>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+}
+
+templ ErrorCard(id string, domain string, message string) {
+	<div id={ id } class="card cert-card cert-card--error mb-4">
+		<header class="card-header">
+			<p class="card-header-title has-text-danger">
+				<span class="icon-text">
+					<span class="icon"><i class="fas fa-exclamation-triangle"></i></span>
+					<span>{ domain }</span>
+				</span>
+			</p>
+		</header>
+		<div class="card-content">
+			<p>{ message }</p>
+		</div>
+	</div>
+}
+
+func SanList(sans []string) string {
+	return strings.Join(sans, ", ")
+}

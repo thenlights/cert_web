@@ -1,0 +1,136 @@
+:root {
+	--app-gradient-start: #3273dc;
+	--app-gradient-end: #00d1b2;
+	--app-surface: #f5f7fb;
+	--app-footer-bg: #fafafa;
+}
+
+@media (prefers-color-scheme: dark) {
+	:root:not([data-theme="light"]) {
+		--app-surface: #0f1419;
+		--app-footer-bg: #1a1d23;
+	}
+}
+
+html[data-theme="dark"] {
+	--app-surface: #0f1419;
+	--app-footer-bg: #1a1d23;
+}
+
+html[data-theme="light"] {
+	--app-surface: #f5f7fb;
+	--app-footer-bg: #fafafa;
+}
+
+.app-body {
+	min-height: 100vh;
+	display: flex;
+	flex-direction: column;
+	background: var(--app-surface);
+}
+
+.hero-section {
+	flex: 1;
+	padding-top: 2rem;
+}
+
+.gradient-text {
+	background: linear-gradient(135deg, var(--app-gradient-start), var(--app-gradient-end));
+	-webkit-background-clip: text;
+	background-clip: text;
+	-webkit-text-fill-color: transparent;
+}
+
+.search-box {
+	max-width: 640px;
+	margin: 0 auto;
+	border-radius: 12px;
+	box-shadow: 0 8px 32px rgba(0, 0, 0, 0.08);
+}
+
+.results {
+	max-width: 800px;
+	margin-left: auto;
+	margin-right: auto;
+}
+
+.connection-status {
+	display: flex;
+	align-items: center;
+	gap: 0.5rem;
+	font-size: 0.875rem;
+	font-weight: 500;
+}
+
+.status-dot {
+	width: 10px;
+	height: 10px;
+	border-radius: 50%;
+	display: inline-block;
+}
+
+.status-dot--connected {
+	background: #48c774;
+	box-shadow: 0 0 8px rgba(72, 199, 116, 0.6);
+}
+
+.status-dot--disconnected {
+	background: #f14668;
+	box-shadow: 0 0 8px rgba(241, 70, 104, 0.6);
+}
+
+.loader {
+	width: 1.25rem;
+	height: 1.25rem;
+	border: 2px solid rgba(50, 115, 220, 0.2);
+	border-top-color: #3273dc;
+	border-radius: 50%;
+	animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+	to {
+		transform: rotate(360deg);
+	}
+}
+
+.cert-card {
+	border-radius: 12px;
+	overflow: hidden;
+	transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.cert-card:hover {
+	transform: translateY(-2px);
+	box-shadow: 0 12px 24px rgba(0, 0, 0, 0.1);
+}
+
+.cert-card--error {
+	border-left: 4px solid #f14668;
+}
+
+.loading-card {
+	border-left: 4px solid #3273dc;
+}
+
+.app-footer {
+	background: var(--app-footer-bg);
+	padding: 1.5rem;
+	margin-top: auto;
+}
+
+.theme-toggle .button {
+	border-radius: 6px;
+}
+
+.navbar {
+	background: transparent;
+}
+
+.heading {
+	font-size: 0.75rem;
+	text-transform: uppercase;
+	letter-spacing: 0.05em;
+	color: #7a7a7a;
+	margin-bottom: 0.25rem;
+}

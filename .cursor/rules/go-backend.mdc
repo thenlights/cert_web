@@ -1,0 +1,31 @@
+---
+description: Go backend conventions for certweb
+globs: "**/*.go"
+alwaysApply: false
+---
+
+# Go Backend
+
+## Handlers
+
+- Use `chi` router; group API routes under `/api`
+- Page routes return full templ pages; action routes return Datastar SSE
+- Read client state with `datastar.ReadSignals`; write DOM with `sse.PatchElements` and templ-rendered HTML
+
+```go
+// ✅ GOOD — append a rendered component
+var buf bytes.Buffer
+components.CertCard(data).Render(ctx, &buf)
+sse.PatchElements(buf.String(), datastar.WithModeAppend(), datastar.WithSelector("#results"))
+```
+
+## humapi client
+
+- All humapi calls go through `internal/humapi.Client`
+- Parse certificate `info` JSON string into a typed struct before templ rendering
+- Propagate context cancellation; use a shared `http.Client` with timeout
+
+## Errors
+
+- Log server-side; return user-friendly English messages in UI components
+- SSE error path: remove loading indicator, append an error card

@@ -1,0 +1,40 @@
+---
+description: Cert Web project architecture and conventions
+alwaysApply: true
+---
+
+# Cert Web
+
+Go web app (Chi + templ + Datastar + Bulma) that proxies the Huma API at `../humapi` (default `http://localhost:8888`).
+
+## Layout
+
+```
+cmd/server/          entrypoint
+internal/
+  config/            env/flags
+  humapi/            HTTP client for humapi
+  handler/           HTTP + SSE handlers
+components/          reusable templ components (no frontend/ folder)
+pages/               page-level templ templates
+static/              CSS and assets
+```
+
+## Principles
+
+- Idiomatic Go: small packages, explicit errors, context on I/O
+- No npm/bun: Bulma and Datastar via CDN; custom CSS in `static/`
+- Server-driven UI: handlers return Datastar SSE patches (morph/append), not JSON to the browser for UI updates
+- humapi is the source of truth for certificate/heartbeat data; certweb never duplicates SSL logic
+
+## API mapping
+
+| humapi endpoint | certweb usage |
+|-----------------|---------------|
+| `GET /certificate/{domain}` | certificate search |
+| `GET /heartbeat/server` | connection indicator (`Operational` in message) |
+
+## Ports
+
+- humapi: `8888` (configurable via `HUMAPI_URL`)
+- certweb: `8080` (configurable via `PORT`)

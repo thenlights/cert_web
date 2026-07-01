@@ -1,0 +1,17 @@
+package components
+
+templ StatusIndicator(connected bool) {
+	<div
+		id="connection-status"
+		class="connection-status"
+		data-on-interval__duration.5s__leading="@get('/api/heartbeat')"
+	>
+		if connected {
+			<span class="status-dot status-dot--connected" aria-hidden="true"></span>
+			<span class="status-label">Connected</span>
+		} else {
+			<span class="status-dot status-dot--disconnected" aria-hidden="true"></span>
+			<span class="status-label">Disconnected</span>
+		}
+	</div>
+}

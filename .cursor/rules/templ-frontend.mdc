@@ -1,0 +1,31 @@
+---
+description: templ + Datastar + Bulma UI conventions
+globs: "**/*.templ"
+alwaysApply: false
+---
+
+# templ Frontend
+
+## Components
+
+- One component per file in `components/`; pages compose components in `pages/`
+- Every patchable fragment needs a stable `id` attribute
+- Use Bulma classes (`navbar`, `card`, `button`, `field`, `tag`); avoid inline styles except theme tokens
+
+## Datastar
+
+- Page root holds `data-signals` for shared state (domain, theme)
+- Actions: `data-on:click="@post('/api/...')"` or `@get(...)`
+- Bind inputs: `data-bind:domain`
+- Heartbeat: `data-on-interval__duration.5s__leading` on `#connection-status` (not `data-on:interval`)
+- Loading: append a loading card before humapi call; remove by id when done
+
+## Theme
+
+- Default: system (`prefers-color-scheme`)
+- Toggle sets `data-theme` on `<html>` and persists in `localStorage`
+- Dark/light overrides via Bulma `data-theme` attribute
+
+## Language
+
+- UI copy in English

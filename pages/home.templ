@@ -1,0 +1,49 @@
+package pages
+
+import "github.com/thenlights/cert_web/components"
+
+templ Home() {
+	@components.Layout("Cert Web") {
+		@components.Navbar()
+		<section class="section hero-section">
+			<div class="container">
+				<div class="has-text-centered mb-6">
+					<h1 class="title is-1 has-text-weight-bold gradient-text">Cert Web</h1>
+					<p class="subtitle is-5 has-text-grey-light mt-3">
+						Enter the domain to check its SSL certificate.
+					</p>
+				</div>
+				<div class="box search-box">
+					<div class="field has-addons has-addons-centered">
+						<div class="control is-expanded">
+							<input
+								id="domain-input"
+								class="input is-medium"
+								type="text"
+								placeholder="e.g. example.com"
+								data-bind:domain
+								data-on:keydown="if ($event.key === 'Enter') @post('/api/certificate/search')"
+							/>
+						</div>
+						<div class="control">
+							<button
+								class="button is-primary is-medium"
+								type="button"
+								data-on:click="@post('/api/certificate/search')"
+							>
+								<span class="icon"><i class="fas fa-search"></i></span>
+								<span>Search</span>
+							</button>
+						</div>
+					</div>
+				</div>
+				<div id="results" class="results mt-5"></div>
+			</div>
+		</section>
+		<footer class="footer app-footer">
+			<div class="content has-text-centered is-size-7">
+				<p>Cert Web — SSL certificate checks via humapi</p>
+			</div>
+		</footer>
+	}
+}

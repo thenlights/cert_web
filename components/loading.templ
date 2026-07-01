@@ -1,0 +1,15 @@
+package components
+
+templ LoadingCard(id string, domain string) {
+	<div id={ id } class="card loading-card mb-4">
+		<div class="card-content">
+			<div class="is-flex is-align-items-center">
+				<span class="loader mr-3" aria-hidden="true"></span>
+				<div>
+					<p class="has-text-weight-semibold mb-1">Checking…</p>
+					<p class="is-size-7 has-text-grey">{ domain }</p>
+				</div>
+			</div>
+		</div>
+	</div>
+}
